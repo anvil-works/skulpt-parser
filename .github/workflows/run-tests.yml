@@ -7,7 +7,7 @@ permissions:
     contents: read
 jobs:
     parser:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         steps:
             - uses: actions/checkout@v4
             - uses: pnpm/action-setup@v4
@@ -30,7 +30,7 @@ jobs:
             - run: pnpm test:core-package
             - run: pnpm test:python314-corpus
     upstream-inputs:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         steps:
             - uses: actions/checkout@v4
             - uses: actions/setup-python@v5
