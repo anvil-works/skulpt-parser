@@ -21,7 +21,8 @@
             "!docs/benchmarks/*.json",
             "!tools/upstream/cpython.json",
             "!tools/generate314/unicode",
-            "!pnpm-lock.yaml"
+            "!pnpm-lock.yaml",
+            "!.scratch"
         ],
         "ignoreUnknown": true
     },
@@ -37,6 +38,7 @@
         "rules": {
             "preset": "recommended",
             "complexity": {
+                // Keep house parity with anvil/biome.jsonc and preserve constructible function expressions.
                 "useArrowFunction": "off"
             },
             "correctness": {
@@ -46,12 +48,12 @@
                 }
             },
             "suspicious": {
-                // High-churn legacy suspicious rules kept at warn while adopting Biome.
-                "noAssignInExpressions": "warn",
                 "noDuplicateTestHooks": "error",
                 "noFocusedTests": "error",
                 // Target is ES2020; avoid safe-fixing Object.prototype.hasOwnProperty.call to ES2022 Object.hasOwn.
                 "noPrototypeBuiltins": "off",
+                // High-churn legacy suspicious rules kept at warn while adopting Biome.
+                "noAssignInExpressions": "warn",
                 "noShadowRestrictedNames": "warn"
             }
         }
@@ -72,7 +74,6 @@
     "javascript": {
         "formatter": {
             "quoteStyle": "double",
-            "jsxQuoteStyle": "double",
             "trailingCommas": "es5",
             "semicolons": "always",
             "arrowParentheses": "always",

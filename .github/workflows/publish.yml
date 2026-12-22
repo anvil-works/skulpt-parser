@@ -87,7 +87,7 @@ jobs:
               env:
                   npm_config_tag: ${{ steps.meta.outputs.dist_tag }}
               run: |
-                  pnpm biome:check
+                  pnpm lint
                   pnpm test:release
                   node scripts/validate-release-version.mjs
                   pnpm check
