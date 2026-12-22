@@ -4,8 +4,8 @@
 // Parser/action_helpers.c. See licenses/CPython.txt and tools/upstream/cpython.json.
 import * as ast from "./ast.ts";
 import type { Token } from "./lexer/tokenizer.ts";
-import type { Parser } from "./parser.ts";
 import { UnicodeNameDatabaseRequired } from "./parse_options.ts";
+import type { Parser } from "./parser.ts";
 
 type Span = [number, number, number, number];
 type Metadata<T> = { result: T; token: Token };
@@ -39,6 +39,7 @@ function decode(
     token: Token,
     identity = `${token.start[0]}:${token.startByte}`
 ): string {
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: intentionally checks ASCII byte range 0x00..0x7F
     if (bytes && /[^\x00-\x7f]/.test(body)) throw p.error("bytes can only contain ASCII literal characters", token);
     if (raw || !body.includes("\\")) return body;
     function decodeError(reason: string, start: number, end: number): never {
@@ -271,6 +272,7 @@ function expressionText(p: Parser, startLine: number, startByte: number, end: To
 /** CPython 3.14 _strip_interpolation_debug_expr: preserve text before "=". */
 function stripInterpolationDebugExpr(text: string): string {
     // Python whitespace includes U+001C..001F and excludes JavaScript's BOM.
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: Python whitespace intentionally includes U+0009..000D and U+001C..001F
     const whitespace = /[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/;
     let length = text.length;
     while (length > 0) {

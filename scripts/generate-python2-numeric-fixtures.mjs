@@ -1,7 +1,9 @@
 // Regenerate from a real Skulpt runtime bundle; no private application source is used.
+
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import vm from "node:vm";
-import { createHash } from "node:crypto";
+
 const bundle = fs.readFileSync(process.argv[2], "utf8");
 const context = vm.createContext({ console, setTimeout, clearTimeout });
 vm.runInContext(bundle, context);

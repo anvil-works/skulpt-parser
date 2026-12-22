@@ -1,6 +1,6 @@
-import { parseFunctionType } from "../src/frontend.ts";
-import { test, expect } from "@rstest/core";
 import { readFileSync } from "node:fs";
+import { expect, test } from "@rstest/core";
+import { parseFunctionType } from "../src/frontend.ts";
 
 const reference = JSON.parse(readFileSync(new URL("./fixtures/function-type-input.json", import.meta.url), "utf8"));
 for (const { source, tree, invalid } of reference.cases) {

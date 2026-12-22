@@ -1,4 +1,4 @@
-import { test, expect } from "@rstest/core";
+import { expect, test } from "@rstest/core";
 import * as ast from "../src/ast.ts";
 import fixtures from "./fixtures/python314-ast.json";
 

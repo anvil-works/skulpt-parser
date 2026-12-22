@@ -395,7 +395,7 @@ export class Scanner {
     }
     decimalTail() {
         let c: number;
-        do {
+        while (true) {
             do {
                 c = this.next();
             } while (digit(c));
@@ -405,7 +405,7 @@ export class Scanner {
                 this.back(c);
                 this.syntax("invalid decimal literal");
             }
-        } while (true);
+        }
         return c;
     }
     verifyIdentifier(s: string) {

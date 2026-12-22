@@ -1,6 +1,6 @@
-import { parseExpression } from "../src/frontend.ts";
-import { test, expect } from "@rstest/core";
 import { readFileSync } from "node:fs";
+import { expect, test } from "@rstest/core";
+import { parseExpression } from "../src/frontend.ts";
 
 // Sources and ASTs copied from CPython's test_tstring.py and test_unparse.py using its interpreter.
 const reference = JSON.parse(

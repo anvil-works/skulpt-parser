@@ -1,11 +1,11 @@
 // Local isolated browsers only. No interaction with a user's browser or apps.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { createHash } from "node:crypto";
-import { performanceEnvironment } from "./performance-environment.mjs";
 import { resolve } from "node:path";
 import { chromium, webkit } from "playwright";
+import { performanceEnvironment } from "./performance-environment.mjs";
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);

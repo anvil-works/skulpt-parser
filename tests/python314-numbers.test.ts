@@ -1,4 +1,4 @@
-import { test, expect } from "@rstest/core";
+import { expect, test } from "@rstest/core";
 import { parseNumber } from "../src/parse_number.ts";
 import reference from "./fixtures/python314-numbers.json";
 
