@@ -1,19 +1,19 @@
-import { parseExpression, parseModule } from "@anvil-works/skulpt-parser";
-import { parseModule as parseCoreModule } from "@anvil-works/skulpt-parser/core";
-import { optimizeAST } from "@anvil-works/skulpt-parser/optimize";
 import type {
     AST,
-    Module,
-    Expression,
-    expr,
-    stmt,
-    Constant,
-    ScalarConstant,
     CompatibilityAST,
     CompatibilityModule,
     CompatibilityStatement,
+    Constant,
+    Expression,
+    Module,
+    ScalarConstant,
+    expr,
+    stmt,
 } from "@anvil-works/skulpt-parser";
+import { parseExpression, parseModule } from "@anvil-works/skulpt-parser";
 import type { AST as CoreAST, Module as CoreModule } from "@anvil-works/skulpt-parser/core";
+import { parseModule as parseCoreModule } from "@anvil-works/skulpt-parser/core";
+import { optimizeAST } from "@anvil-works/skulpt-parser/optimize";
 
 const module: Module = parseModule("answer = 42");
 const coreModule: CoreModule = parseCoreModule("answer = 42");

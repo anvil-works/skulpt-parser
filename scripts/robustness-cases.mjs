@@ -1,7 +1,7 @@
 // Fixed-seed edits of checked-in valid modules. Indexes always span code points.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 
 export function mutationFixtures(python = "python3.14") {
     const fixtures = JSON.parse(readFileSync("tests/fixtures/python314-modules.json", "utf8")).cases;

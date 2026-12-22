@@ -1,0 +1,83 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true,
+        "defaultBranch": "dev"
+    },
+    "files": {
+        "includes": [
+            "**",
+            // Parser corpus inputs are fixtures; preserve their exact source text.
+            "!tests/corpus",
+            // Generated deterministically. Edit the generator, not its output.
+            "!src/ast.ts",
+            "!src/generated_parser.ts",
+            "!src/lexer/*.json",
+            "!src/string_names.json",
+            // Independent fixtures and measured reports retain their producer's exact bytes.
+            "!tests/fixtures/*.json",
+            "!docs/benchmarks/*.json",
+            "!tools/upstream/cpython.json",
+            "!tools/generate314/unicode",
+            "!pnpm-lock.yaml",
+            "!.scratch"
+        ],
+        "ignoreUnknown": true
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 120,
+        "lineEnding": "lf"
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "complexity": {
+                // Keep house parity with anvil/biome.jsonc and preserve constructible function expressions.
+                "useArrowFunction": "off"
+            },
+            "correctness": {
+                "noUnusedImports": {
+                    "level": "warn",
+                    "fix": "safe"
+                }
+            },
+            "suspicious": {
+                "noDuplicateTestHooks": "error",
+                "noFocusedTests": "error",
+                // Target is ES2020; avoid safe-fixing Object.prototype.hasOwnProperty.call to ES2022 Object.hasOwn.
+                "noPrototypeBuiltins": "off",
+                // High-churn legacy suspicious rules kept at warn while adopting Biome.
+                "noAssignInExpressions": "warn",
+                "noShadowRestrictedNames": "warn"
+            }
+        }
+    },
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "source": {
+                "organizeImports": {
+                    "level": "on",
+                    "options": {
+                        "identifierOrder": "lexicographic"
+                    }
+                }
+            }
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "double",
+            "trailingCommas": "es5",
+            "semicolons": "always",
+            "arrowParentheses": "always",
+            "bracketSameLine": true
+        }
+    }
+}

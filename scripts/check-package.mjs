@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
-import { readFileSync, mkdtempSync, mkdirSync, copyFileSync, symlinkSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import ts from "typescript";
-import { createContext, SourceTextModule } from "node:vm";
-import { gzipSync, brotliCompressSync, constants } from "node:zlib";
+import { SourceTextModule, createContext } from "node:vm";
+import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 import * as root from "@anvil-works/skulpt-parser";
 import * as core from "@anvil-works/skulpt-parser/core";
 import { optimizeAST } from "@anvil-works/skulpt-parser/optimize";
+import ts from "typescript";
 
 // Both public entry points share one implementation and exclude the name database.
 assert.strictEqual(root, core);

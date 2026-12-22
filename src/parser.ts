@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Python-2.0 AND MIT
 // Diagnostic pass and error ranges follow pinned Parser/pegen{,_errors}.c.
 import * as ast from "./ast.ts";
-import type { Token, LexerOptions } from "./lexer/tokenizer.ts";
+import type { LexerOptions, Token } from "./lexer/tokenizer.ts";
 import { Scanner } from "./lexer/tokenizer.ts";
 import { parseNumber } from "./parse_number.ts";
 import type { ParseOptions } from "./parse_options.ts";

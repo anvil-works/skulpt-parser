@@ -1,7 +1,8 @@
 // Read-only integration reconnaissance, not a compiler compatibility test.
 // Usage: node scripts/audit-skulpt-integration.mjs <skulpt-bundle> <core-bundle>
-import { readFileSync } from "node:fs";
+
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";

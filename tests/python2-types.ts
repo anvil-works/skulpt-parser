@@ -1,5 +1,5 @@
-import { parseModule } from "../src/frontend_core.ts";
 import type { Module } from "../src/ast.ts";
+import { parseModule } from "../src/frontend_core.ts";
 import type { CompatibilityModule } from "../src/python2_ast.ts";
 
 const strict: Module = parseModule("pass");

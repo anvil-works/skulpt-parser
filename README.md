@@ -32,7 +32,7 @@ These are type-only exports and add no runtime code:
 import type { expr } from "@anvil-works/skulpt-parser";
 
 function identifier(node: expr): string | undefined {
-  return node._type === "Name" ? node.id : undefined;
+    return node._type === "Name" ? node.id : undefined;
 }
 ```
 
@@ -145,7 +145,7 @@ CPython, including complete AST locations and warnings.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm format:check
+pnpm lint
 pnpm check
 pnpm test
 pnpm test:release
@@ -157,10 +157,12 @@ pnpm test:expression-package
 pnpm test:python314-corpus
 ```
 
-Run `pnpm format` to format handwritten JavaScript, TypeScript, JSON, Markdown and
-YAML. Prettier uses four spaces, 120 columns and ES5 trailing commas. Generated
-sources, oracle fixtures, benchmark data and retained Python corpus files are
-excluded; regenerate them with their documented producers. CI checks formatting.
+Run `pnpm lint:fix` (or `pnpm format` for formatting only) to format and check
+handwritten JavaScript, TypeScript, JSON, Markdown and YAML with Biome (four
+spaces, 120 columns and ES5 trailing commas). Generated sources, oracle
+fixtures, benchmark data and retained Python corpus files are excluded in
+`biome.jsonc`; regenerate them with their documented producers. CI runs
+`pnpm lint`.
 
 Generation consumes checksum-pinned CPython inputs without modifying a sibling
 checkout. See [generation instructions](https://github.com/anvil-works/skulpt-parser/blob/dev/tools/generate314/README.md) and

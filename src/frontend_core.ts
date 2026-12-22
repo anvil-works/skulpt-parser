@@ -1,9 +1,11 @@
 // Copyright (c) 2021 the Skulpt Project
 // SPDX-License-Identifier: MIT
-import type { CompatibilityModule } from "./python2_ast.ts";
+
 import type { Expression, FunctionType, Module } from "./ast.ts";
 import { GeneratedParser } from "./generated_parser.ts";
 import type { ParseOptions } from "./parse_options.ts";
+import type { CompatibilityModule } from "./python2_ast.ts";
+
 export type { ParseOptions } from "./parse_options.ts";
 export { UnicodeNameDatabaseRequired } from "./parse_options.ts";
 

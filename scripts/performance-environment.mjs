@@ -1,5 +1,5 @@
-import { arch, cpus, platform, release, totalmem } from "node:os";
 import { spawnSync } from "node:child_process";
+import { arch, cpus, platform, release, totalmem } from "node:os";
 
 export function performanceEnvironment() {
     return {

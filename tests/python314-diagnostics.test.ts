@@ -1,6 +1,6 @@
-import { parseModule, parseExpression } from "../src/frontend.ts";
-import { test, expect } from "@rstest/core";
 import { readFileSync } from "node:fs";
+import { expect, test } from "@rstest/core";
+import { parseExpression, parseModule } from "../src/frontend.ts";
 
 const reference = JSON.parse(readFileSync(new URL("./fixtures/python314-diagnostics.json", import.meta.url), "utf8"));
 for (const { source, mode, error, warnings } of reference.cases) {

@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { performanceEnvironment } from "./performance-environment.mjs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { encode, errorRecord, canonicalJSON } from "./performance-utils.mjs";
+import { performanceEnvironment } from "./performance-environment.mjs";
+import { canonicalJSON, encode, errorRecord } from "./performance-utils.mjs";
 import { mutationCases, mutationFixtures, scalingCases } from "./robustness-cases.mjs";
 
 const args = process.argv.slice(2);

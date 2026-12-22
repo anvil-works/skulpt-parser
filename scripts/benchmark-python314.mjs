@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
-import { measure } from "./performance-utils.mjs";
-import { scalingCases, incompleteCases } from "./robustness-cases.mjs";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { performanceEnvironment } from "./performance-environment.mjs";
 import { resolve } from "node:path";
-import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { gzipSync, brotliCompressSync } from "node:zlib";
+import { brotliCompressSync, gzipSync } from "node:zlib";
+import { performanceEnvironment } from "./performance-environment.mjs";
+import { measure } from "./performance-utils.mjs";
+import { incompleteCases, scalingCases } from "./robustness-cases.mjs";
 
 // Each engine/round runs in a fresh process. CPython expectations and I/O stay
 // outside the timed region. This measures Node source-to-AST, not compilation.

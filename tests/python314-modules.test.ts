@@ -1,6 +1,6 @@
-import { parseModule } from "../src/frontend.ts";
-import { test, expect } from "@rstest/core";
 import { readFileSync } from "node:fs";
+import { expect, test } from "@rstest/core";
+import { parseModule } from "../src/frontend.ts";
 
 // Read directly because legal Python string values can contain lone surrogates.
 const reference = JSON.parse(readFileSync(new URL("./fixtures/python314-modules.json", import.meta.url), "utf8"));

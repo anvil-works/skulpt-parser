@@ -1,8 +1,8 @@
 // Make an isolated diagnostic bundle; never overwrite the linked production build.
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
-import { resolve, join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 const destination = process.argv[2];
 assert.ok(destination, "Usage: node scripts/prepare-cache-profile.mjs <new-directory>");

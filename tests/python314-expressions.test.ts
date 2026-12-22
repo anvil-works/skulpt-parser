@@ -1,6 +1,6 @@
-import { parseExpression } from "../src/frontend.ts";
-import { test, expect } from "@rstest/core";
 import { readFileSync } from "node:fs";
+import { expect, test } from "@rstest/core";
+import { parseExpression } from "../src/frontend.ts";
 
 // Preserve legal Python string values containing lone surrogate code points.
 const reference = JSON.parse(readFileSync(new URL("./fixtures/python314-expressions.json", import.meta.url), "utf8"));

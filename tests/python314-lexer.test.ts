@@ -1,6 +1,6 @@
-import { test, expect } from "@rstest/core";
-import { tokenize } from "../src/lexer/tokenizer.ts";
 import { readFileSync } from "node:fs";
+import { expect, test } from "@rstest/core";
+import { tokenize } from "../src/lexer/tokenizer.ts";
 
 // The bundler JSON loader rejects lone surrogates; JSON.parse preserves these test inputs.
 const reference = JSON.parse(readFileSync("tests/fixtures/python314-lexer.json", "utf8"));

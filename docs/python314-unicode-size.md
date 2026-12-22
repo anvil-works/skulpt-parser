@@ -56,11 +56,11 @@ import { parseModule, UnicodeNameDatabaseRequired } from "./dist-core/index.js";
 
 let tree;
 try {
-  tree = parseModule(source);
+    tree = parseModule(source);
 } catch (error) {
-  if (!(error instanceof UnicodeNameDatabaseRequired)) throw error;
-  const { unicodeName } = await import("./dist-core/unicode-names.js");
-  tree = parseModule(source, { resolveUnicodeName: unicodeName });
+    if (!(error instanceof UnicodeNameDatabaseRequired)) throw error;
+    const { unicodeName } = await import("./dist-core/unicode-names.js");
+    tree = parseModule(source, { resolveUnicodeName: unicodeName });
 }
 ```
 

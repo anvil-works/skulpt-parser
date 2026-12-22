@@ -1,6 +1,6 @@
-import { parseModule } from "../src/frontend.ts";
-import { test, expect } from "@rstest/core";
 import { readFileSync } from "node:fs";
+import { expect, test } from "@rstest/core";
+import { parseModule } from "../src/frontend.ts";
 
 const reference = JSON.parse(readFileSync(new URL("./fixtures/feature-version.json", import.meta.url), "utf8"));
 for (const { source, featureVersion, tree, error, warnings } of reference.cases) {

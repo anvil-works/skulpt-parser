@@ -1,8 +1,9 @@
-import { test, expect } from "@rstest/core";
 import { readFileSync } from "node:fs";
+import { expect, test } from "@rstest/core";
+import type { ScalarConstant, expr } from "../src/index.ts";
 import { parseExpression, parseModule } from "../src/index.ts";
-import type { expr, ScalarConstant } from "../src/index.ts";
 import { optimizeAST } from "../src/optimize_ast.ts";
+
 // The fixture contains a lone surrogate, which some bundler JSON loaders reject.
 const reference: { cases: { source: string; expected: unknown }[] } = JSON.parse(
     readFileSync("tests/fixtures/ast-optimizer.json", "utf8")
