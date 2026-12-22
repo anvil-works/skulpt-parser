@@ -38,7 +38,7 @@ Refresh fixtures with the pinned interpreter:
 python3.14 tests/fixtures/generate_python314_ast.py
 ```
 
-CI verifies both generated-source freshness and fixture freshness. The generated files are excluded from Prettier so a formatter version does not become an undeclared generation input. Edit the generators and regenerate rather than editing the outputs.
+CI verifies both generated-source freshness and fixture freshness. The generated files are excluded from Biome so a formatter version does not become an undeclared generation input. Edit the generators and regenerate rather than editing the outputs.
 
 These fixtures test schema construction, not parsing Python 3.14 with the TypeScript parser. Parser conformance fixtures are generated separately.
 
